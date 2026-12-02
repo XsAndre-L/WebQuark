@@ -7,12 +7,10 @@ Install with `npm install @webquark/browser @webquark/angular`.
 ## Angular compatibility
 
 `@webquark/angular` supports Angular 21 and Angular 22. The published package is
-compiled with Angular 21 in partial-Ivy mode and is verified from its packed npm
+compiled with Angular 22.3.0 in partial-Ivy mode and is verified from its packed npm
 artifact in strict Angular 21 and Angular 22 consumer projects.
 
-Keep the build dependencies on Angular 21 so the package remains consumable by
-both supported major versions. Published-package compatibility is verified by the packed
-consumer checks with Angular 21.2.25 and Angular 22.2.2, both using TypeScript 6.0.3.
+Published-package compatibility is verified by packed consumer checks with Angular 21.2.25 and Angular 22.3.0, both using TypeScript 6.0.3.
 
 ## Standalone components
 

@@ -34,7 +34,7 @@ const targets: CompatibilityTarget[] = [
   },
   {
     name: 'angular-22',
-    angular: '22.2.2',
+    angular: '22.3.0',
     typescript: '6.0.3',
   },
 ];
