@@ -1,5 +1,5 @@
 import { appendFileSync, existsSync, readFileSync } from 'node:fs';
-import { isAbsolute, join, relative, resolve } from 'node:path';
+import { isAbsolute, join, relative, resolve, sep } from 'node:path';
 import {
   manifest,
   projectPaths,
@@ -39,12 +39,13 @@ export function setup(root: string, source?: string): void {
     throw new Error(`Configuration is inherited from ${file}. Run setup in ${resolved.root} to change its source; no files were changed.`);
   }
 
+  const configuredSource = source !== undefined && !isAbsolute(source) ? source.split(sep).join('/') : requestedSource;
   const config: SwitchConfig = inherited
     ? previous!
     : {
         ...previous,
         version: 1,
-        source: requestedSource ?? previous?.source ?? '',
+        source: configuredSource ?? previous?.source ?? '',
         preferredVersion: previous?.preferredVersion ?? selected.map(name => pkg.dependencies?.[name] ?? pkg.devDependencies?.[name]).find(Boolean),
       };
 
@@ -63,7 +64,10 @@ export function setup(root: string, source?: string): void {
   writeJson(join(root, 'package.json'), { ...pkg, scripts: { ...pkg.scripts, ...scripts } });
   const ignore = join(root, '.gitignore');
   const current = existsSync(ignore) ? readFileSync(ignore, 'utf8') : '';
-  const missing = ['/.webquark/', '/node_modules/'].filter(line => !current.split(/\r?\n/).includes(line));
+  const rules = new Set(current.split(/\r?\n/));
+  const missing: string[] = [];
+  if (!rules.has('/.webquark/') && !rules.has('/.webquark/*')) missing.push('/.webquark/');
+  if (!rules.has('/node_modules/')) missing.push('/node_modules/');
   if (missing.length) appendFileSync(ignore, '\n# Local WebQuark development\n' + missing.join('\n') + '\n');
 
   console.log(

@@ -66,6 +66,16 @@
     "requiredProps": [],
     "events": []
   },
+  "q-breadcrumbs": {
+    "attributes": {
+      "label": "label"
+    },
+    "defaults": {
+      "label": "'Breadcrumbs'"
+    },
+    "requiredProps": [],
+    "events": []
+  },
   "q-button": {
     "attributes": {
       "ariaLabel": "aria-label",
@@ -881,6 +891,10 @@
   },
   "q-quantity-selector": {
     "attributes": {
+      "decrementLabel": "decrement-label",
+      "disabled": "disabled",
+      "incrementLabel": "increment-label",
+      "inputLabel": "input-label",
       "max": "max",
       "min": "min",
       "orientation": "orientation",
@@ -890,6 +904,10 @@
       "variant": "variant"
     },
     "defaults": {
+      "decrementLabel": "undefined",
+      "disabled": "false",
+      "incrementLabel": "undefined",
+      "inputLabel": "'Quantity'",
       "max": "undefined",
       "min": "undefined",
       "orientation": "undefined",
@@ -946,6 +964,35 @@
       "qFocus"
     ]
   },
+  "q-range-slider": {
+    "attributes": {
+      "disabled": "disabled",
+      "label": "label",
+      "lower": "lower",
+      "lowerLabel": "lower-label",
+      "max": "max",
+      "min": "min",
+      "step": "step",
+      "upper": "upper",
+      "upperLabel": "upper-label"
+    },
+    "defaults": {
+      "disabled": "false",
+      "label": "'Range'",
+      "lower": "undefined",
+      "lowerLabel": "'Minimum'",
+      "max": "100",
+      "min": "0",
+      "step": "1",
+      "upper": "undefined",
+      "upperLabel": "'Maximum'"
+    },
+    "requiredProps": [],
+    "events": [
+      "qChange",
+      "qInput"
+    ]
+  },
   "q-reel": {
     "attributes": {
       "layout": "layout",
@@ -958,7 +1005,8 @@
     "requiredProps": [],
     "events": [
       "qLightboxClose",
-      "qLightboxOpen"
+      "qLightboxOpen",
+      "qSelect"
     ]
   },
   "q-scrollable": {
@@ -1049,6 +1097,22 @@
       "qSelect"
     ]
   },
+  "q-skeleton": {
+    "attributes": {
+      "height": "height",
+      "rows": "rows",
+      "shape": "shape",
+      "width": "width"
+    },
+    "defaults": {
+      "height": "undefined",
+      "rows": "1",
+      "shape": "'line'",
+      "width": "undefined"
+    },
+    "requiredProps": [],
+    "events": []
+  },
   "q-slider": {
     "attributes": {
       "ariaLabel": "aria-label",
@@ -1108,12 +1172,14 @@
   },
   "q-step-diagram-item": {
     "attributes": {
+      "disabled": "disabled",
       "layout": "layout",
       "lineStyle": "line-style",
       "orientation": "orientation",
       "status": "status"
     },
     "defaults": {
+      "disabled": "false",
       "layout": "'vertical'",
       "lineStyle": "'solid'",
       "orientation": "undefined",

@@ -30,6 +30,7 @@ import { QPanelPadding, QPanelVariant } from "./components/layout/panel/panel.ty
 import { QProgressSize, QProgressTone, QProgressVariant } from "./components/indicators/progress/progress.types";
 import { QQuantitySelectorOrientation, QQuantitySelectorVariant } from "./components/inputs/quantity-selector/quantity-selector.types";
 import { QRadioGroupOrientation, QRadioGroupSize, RadioGroupOptionInput } from "./components/inputs/radio-group/radio-group.types";
+import { QRangeValue } from "./components/inputs/range-slider/range-slider";
 import { QReelLayout } from "./components/media/reel/reel.types";
 import { QScrollableEventDetail, QScrollableMode } from "./components/layout/scrollable/scrollable.types";
 import { QSectionLayout } from "./components/layout/section/section.types";
@@ -69,6 +70,7 @@ export { QPanelPadding, QPanelVariant } from "./components/layout/panel/panel.ty
 export { QProgressSize, QProgressTone, QProgressVariant } from "./components/indicators/progress/progress.types";
 export { QQuantitySelectorOrientation, QQuantitySelectorVariant } from "./components/inputs/quantity-selector/quantity-selector.types";
 export { QRadioGroupOrientation, QRadioGroupSize, RadioGroupOptionInput } from "./components/inputs/radio-group/radio-group.types";
+export { QRangeValue } from "./components/inputs/range-slider/range-slider";
 export { QReelLayout } from "./components/media/reel/reel.types";
 export { QScrollableEventDetail, QScrollableMode } from "./components/layout/scrollable/scrollable.types";
 export { QSectionLayout } from "./components/layout/section/section.types";
@@ -85,7 +87,7 @@ export { QToolbarEdge } from "./components/layout/toolbar/toolbar.types";
 export { QTooltipPosition } from "./components/overlays/tooltip/tooltip.types";
 export namespace Components {
     /**
-     * Accordion API scaffold. Disclosure behavior and item coordination are deferred.
+     * Groups native disclosures while retaining summary keyboard and focus behavior.
      */
     interface QAccordion {
         /**
@@ -164,6 +166,16 @@ export namespace Components {
           * @default 'auto'
          */
         "height": QBannerHeight;
+    }
+    /**
+     * A wrapping navigation trail. The host application owns its links and routing.
+     */
+    interface QBreadcrumbs {
+        /**
+          * Name of this navigation landmark.
+          * @default 'Breadcrumbs'
+         */
+        "label": string;
     }
     /**
      * Action button that renders a native button or anchor according to `href`.
@@ -617,6 +629,11 @@ export namespace Components {
           * @default false
          */
         "sortable": boolean;
+        /**
+          * Stack labeled cells below 44rem. Grids with selection, sorting, action columns, custom gutters or fixed-height rows retain the scrollable layout.
+          * @default false
+         */
+        "stackOnNarrow": boolean;
         "toolbarTitle"?: string;
         /**
           * Reserves two text lines per data cell; rich cells must fit the same content height.
@@ -1618,6 +1635,18 @@ export namespace Components {
      * Numeric quantity control with increment/decrement buttons and a bounded editable value.
      */
     interface QQuantitySelector {
+        "decrementLabel"?: string;
+        /**
+          * Prevent edits while an owning form is busy.
+          * @default false
+         */
+        "disabled": boolean;
+        "incrementLabel"?: string;
+        /**
+          * Accessible name of the numeric field.
+          * @default 'Quantity'
+         */
+        "inputLabel": string;
         "max"?: number;
         "min"?: number;
         /**
@@ -1712,6 +1741,41 @@ export namespace Components {
           * @default ''
          */
         "value": string;
+    }
+    /**
+     * Two independently labelled, keyboard accessible handles on one numeric axis.
+     */
+    interface QRangeSlider {
+        /**
+          * @default false
+         */
+        "disabled": boolean;
+        /**
+          * @default 'Range'
+         */
+        "label": string;
+        "lower"?: number;
+        /**
+          * @default 'Minimum'
+         */
+        "lowerLabel": string;
+        /**
+          * @default 100
+         */
+        "max": number;
+        /**
+          * @default 0
+         */
+        "min": number;
+        /**
+          * @default 1
+         */
+        "step": number;
+        "upper"?: number;
+        /**
+          * @default 'Maximum'
+         */
+        "upperLabel": string;
     }
     /**
      * Gallery layout for q-thumbnail children with an optional modal lightbox.
@@ -1881,6 +1945,22 @@ export namespace Components {
         "variant": QSidepanelVariant;
     }
     /**
+     * Decorative loading placeholder. Announce loading once on the owning region.
+     */
+    interface QSkeleton {
+        "height"?: string;
+        /**
+          * Number of text lines, bounded to avoid unbounded placeholder lists.
+          * @default 1
+         */
+        "rows": number;
+        /**
+          * @default 'line'
+         */
+        "shape": 'line' | 'block' | 'circle';
+        "width"?: string;
+    }
+    /**
      * Single-value range input with a themed track, glowing thumb and optional value badge.
      */
     interface QSlider {
@@ -1957,6 +2037,11 @@ export namespace Components {
      * Interactive step item for q-step-diagram sequences.
      */
     interface QStepDiagramItem {
+        /**
+          * Disable an otherwise interactive step. Pending steps are always disabled.
+          * @default false
+         */
+        "disabled": boolean;
         /**
           * @deprecated Use orientation. Used only when orientation is unset.
           * @default 'vertical'
@@ -2477,6 +2562,10 @@ export interface QRadioGroupCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLQRadioGroupElement;
 }
+export interface QRangeSliderCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLQRangeSliderElement;
+}
 export interface QReelCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLQReelElement;
@@ -2523,7 +2612,7 @@ export interface QToggleCustomEvent<T> extends CustomEvent<T> {
 }
 declare global {
     /**
-     * Accordion API scaffold. Disclosure behavior and item coordination are deferred.
+     * Groups native disclosures while retaining summary keyboard and focus behavior.
      */
     interface HTMLQAccordionElement extends Components.QAccordion, HTMLStencilElement {
     }
@@ -2580,6 +2669,15 @@ declare global {
     var HTMLQBannerElement: {
         prototype: HTMLQBannerElement;
         new (): HTMLQBannerElement;
+    };
+    /**
+     * A wrapping navigation trail. The host application owns its links and routing.
+     */
+    interface HTMLQBreadcrumbsElement extends Components.QBreadcrumbs, HTMLStencilElement {
+    }
+    var HTMLQBreadcrumbsElement: {
+        prototype: HTMLQBreadcrumbsElement;
+        new (): HTMLQBreadcrumbsElement;
     };
     interface HTMLQButtonElementEventMap {
         "qClick": MouseEvent;
@@ -3056,7 +3154,29 @@ declare global {
         prototype: HTMLQRadioGroupElement;
         new (): HTMLQRadioGroupElement;
     };
+    interface HTMLQRangeSliderElementEventMap {
+        "qInput": QRangeValue;
+        "qChange": QRangeValue;
+    }
+    /**
+     * Two independently labelled, keyboard accessible handles on one numeric axis.
+     */
+    interface HTMLQRangeSliderElement extends Components.QRangeSlider, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLQRangeSliderElementEventMap>(type: K, listener: (this: HTMLQRangeSliderElement, ev: QRangeSliderCustomEvent<HTMLQRangeSliderElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLQRangeSliderElementEventMap>(type: K, listener: (this: HTMLQRangeSliderElement, ev: QRangeSliderCustomEvent<HTMLQRangeSliderElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLQRangeSliderElement: {
+        prototype: HTMLQRangeSliderElement;
+        new (): HTMLQRangeSliderElement;
+    };
     interface HTMLQReelElementEventMap {
+        "qSelect": number;
         "qLightboxOpen": void;
         "qLightboxClose": void;
     }
@@ -3127,6 +3247,15 @@ declare global {
     var HTMLQSidepanelElement: {
         prototype: HTMLQSidepanelElement;
         new (): HTMLQSidepanelElement;
+    };
+    /**
+     * Decorative loading placeholder. Announce loading once on the owning region.
+     */
+    interface HTMLQSkeletonElement extends Components.QSkeleton, HTMLStencilElement {
+    }
+    var HTMLQSkeletonElement: {
+        prototype: HTMLQSkeletonElement;
+        new (): HTMLQSkeletonElement;
     };
     interface HTMLQSliderElementEventMap {
         "qInput": number;
@@ -3354,6 +3483,7 @@ declare global {
         "q-alert": HTMLQAlertElement;
         "q-avatar": HTMLQAvatarElement;
         "q-banner": HTMLQBannerElement;
+        "q-breadcrumbs": HTMLQBreadcrumbsElement;
         "q-button": HTMLQButtonElement;
         "q-card": HTMLQCardElement;
         "q-carousel": HTMLQCarouselElement;
@@ -3379,10 +3509,12 @@ declare global {
         "q-progress": HTMLQProgressElement;
         "q-quantity-selector": HTMLQQuantitySelectorElement;
         "q-radio-group": HTMLQRadioGroupElement;
+        "q-range-slider": HTMLQRangeSliderElement;
         "q-reel": HTMLQReelElement;
         "q-scrollable": HTMLQScrollableElement;
         "q-section": HTMLQSectionElement;
         "q-sidepanel": HTMLQSidepanelElement;
+        "q-skeleton": HTMLQSkeletonElement;
         "q-slider": HTMLQSliderElement;
         "q-stack": HTMLQStackElement;
         "q-step-diagram": HTMLQStepDiagramElement;
@@ -3400,7 +3532,7 @@ declare global {
 }
 declare namespace LocalJSX {
     /**
-     * Accordion API scaffold. Disclosure behavior and item coordination are deferred.
+     * Groups native disclosures while retaining summary keyboard and focus behavior.
      */
     interface QAccordion {
         /**
@@ -3485,6 +3617,16 @@ declare namespace LocalJSX {
           * @default 'auto'
          */
         "height"?: QBannerHeight;
+    }
+    /**
+     * A wrapping navigation trail. The host application owns its links and routing.
+     */
+    interface QBreadcrumbs {
+        /**
+          * Name of this navigation landmark.
+          * @default 'Breadcrumbs'
+         */
+        "label"?: string;
     }
     /**
      * Action button that renders a native button or anchor according to `href`.
@@ -3947,6 +4089,11 @@ declare namespace LocalJSX {
           * @default false
          */
         "sortable"?: boolean;
+        /**
+          * Stack labeled cells below 44rem. Grids with selection, sorting, action columns, custom gutters or fixed-height rows retain the scrollable layout.
+          * @default false
+         */
+        "stackOnNarrow"?: boolean;
         "toolbarTitle"?: string;
         /**
           * Reserves two text lines per data cell; rich cells must fit the same content height.
@@ -4980,6 +5127,18 @@ declare namespace LocalJSX {
      * Numeric quantity control with increment/decrement buttons and a bounded editable value.
      */
     interface QQuantitySelector {
+        "decrementLabel"?: string;
+        /**
+          * Prevent edits while an owning form is busy.
+          * @default false
+         */
+        "disabled"?: boolean;
+        "incrementLabel"?: string;
+        /**
+          * Accessible name of the numeric field.
+          * @default 'Quantity'
+         */
+        "inputLabel"?: string;
         "max"?: number;
         "min"?: number;
         /**
@@ -5081,6 +5240,43 @@ declare namespace LocalJSX {
         "value"?: string;
     }
     /**
+     * Two independently labelled, keyboard accessible handles on one numeric axis.
+     */
+    interface QRangeSlider {
+        /**
+          * @default false
+         */
+        "disabled"?: boolean;
+        /**
+          * @default 'Range'
+         */
+        "label"?: string;
+        "lower"?: number;
+        /**
+          * @default 'Minimum'
+         */
+        "lowerLabel"?: string;
+        /**
+          * @default 100
+         */
+        "max"?: number;
+        /**
+          * @default 0
+         */
+        "min"?: number;
+        "onQChange"?: (event: QRangeSliderCustomEvent<QRangeValue>) => void;
+        "onQInput"?: (event: QRangeSliderCustomEvent<QRangeValue>) => void;
+        /**
+          * @default 1
+         */
+        "step"?: number;
+        "upper"?: number;
+        /**
+          * @default 'Maximum'
+         */
+        "upperLabel"?: string;
+    }
+    /**
      * Gallery layout for q-thumbnail children with an optional modal lightbox.
      */
     interface QReel {
@@ -5095,6 +5291,10 @@ declare namespace LocalJSX {
         "lightbox"?: boolean;
         "onQLightboxClose"?: (event: QReelCustomEvent<void>) => void;
         "onQLightboxOpen"?: (event: QReelCustomEvent<void>) => void;
+        /**
+          * Zero-based thumbnail selected by activation or viewer navigation, including when the viewer is disabled.
+         */
+        "onQSelect"?: (event: QReelCustomEvent<number>) => void;
     }
     /**
      * Scroll container with custom or native scrollbar styling.
@@ -5261,6 +5461,22 @@ declare namespace LocalJSX {
         "variant"?: QSidepanelVariant;
     }
     /**
+     * Decorative loading placeholder. Announce loading once on the owning region.
+     */
+    interface QSkeleton {
+        "height"?: string;
+        /**
+          * Number of text lines, bounded to avoid unbounded placeholder lists.
+          * @default 1
+         */
+        "rows"?: number;
+        /**
+          * @default 'line'
+         */
+        "shape"?: 'line' | 'block' | 'circle';
+        "width"?: string;
+    }
+    /**
      * Single-value range input with a themed track, glowing thumb and optional value badge.
      */
     interface QSlider {
@@ -5348,6 +5564,11 @@ declare namespace LocalJSX {
      * Interactive step item for q-step-diagram sequences.
      */
     interface QStepDiagramItem {
+        /**
+          * Disable an otherwise interactive step. Pending steps are always disabled.
+          * @default false
+         */
+        "disabled"?: boolean;
         /**
           * @deprecated Use orientation. Used only when orientation is unset.
           * @default 'vertical'
@@ -5817,6 +6038,9 @@ declare namespace LocalJSX {
         "height": QBannerHeight;
         "alignment": QBannerAlignment;
     }
+    interface QBreadcrumbsAttributes {
+        "label": string;
+    }
     interface QButtonAttributes {
         "disabled": boolean;
         "href": string;
@@ -5902,6 +6126,7 @@ declare namespace LocalJSX {
         "items": DataTableItem[] | string;
         "keyField": string;
         "twoLineRows": boolean;
+        "stackOnNarrow": boolean;
         "rowActions": DataTableRowAction[] | string;
         "rowClickable": boolean;
         "rowGutter": DataTableRowGutter;
@@ -6150,6 +6375,10 @@ declare namespace LocalJSX {
         "size": QControlSize;
         "orientation": QQuantitySelectorOrientation;
         "variant": QQuantitySelectorVariant;
+        "disabled": boolean;
+        "inputLabel": string;
+        "decrementLabel": string;
+        "incrementLabel": string;
     }
     interface QRadioGroupAttributes {
         "label": string;
@@ -6166,6 +6395,17 @@ declare namespace LocalJSX {
         "errorMessage": string;
         "name": string;
         "ariaLabel": string | null;
+    }
+    interface QRangeSliderAttributes {
+        "label": string;
+        "lower": number;
+        "upper": number;
+        "disabled": boolean;
+        "min": number;
+        "max": number;
+        "step": number;
+        "lowerLabel": string;
+        "upperLabel": string;
     }
     interface QReelAttributes {
         "layout": QReelLayout;
@@ -6205,6 +6445,12 @@ declare namespace LocalJSX {
         "collapseLabel": string;
         "ariaLabel": string | null;
     }
+    interface QSkeletonAttributes {
+        "shape": 'line' | 'block' | 'circle';
+        "width": string;
+        "height": string;
+        "rows": number;
+    }
     interface QSliderAttributes {
         "value": number;
         "label": string;
@@ -6230,6 +6476,7 @@ declare namespace LocalJSX {
         "lineStyle": QStepDiagramItemLineStyle;
         "orientation": QStepDiagramItemOrientation;
         "layout": QStepDiagramItemLayout;
+        "disabled": boolean;
         "status": QStepDiagramItemStatus;
     }
     interface QSyntaxBoxAttributes {
@@ -6335,6 +6582,7 @@ declare namespace LocalJSX {
         "q-alert": Omit<QAlert, keyof QAlertAttributes> & { [K in keyof QAlert & keyof QAlertAttributes]?: QAlert[K] } & { [K in keyof QAlert & keyof QAlertAttributes as `attr:${K}`]?: QAlertAttributes[K] } & { [K in keyof QAlert & keyof QAlertAttributes as `prop:${K}`]?: QAlert[K] };
         "q-avatar": Omit<QAvatar, keyof QAvatarAttributes> & { [K in keyof QAvatar & keyof QAvatarAttributes]?: QAvatar[K] } & { [K in keyof QAvatar & keyof QAvatarAttributes as `attr:${K}`]?: QAvatarAttributes[K] } & { [K in keyof QAvatar & keyof QAvatarAttributes as `prop:${K}`]?: QAvatar[K] };
         "q-banner": Omit<QBanner, keyof QBannerAttributes> & { [K in keyof QBanner & keyof QBannerAttributes]?: QBanner[K] } & { [K in keyof QBanner & keyof QBannerAttributes as `attr:${K}`]?: QBannerAttributes[K] } & { [K in keyof QBanner & keyof QBannerAttributes as `prop:${K}`]?: QBanner[K] };
+        "q-breadcrumbs": Omit<QBreadcrumbs, keyof QBreadcrumbsAttributes> & { [K in keyof QBreadcrumbs & keyof QBreadcrumbsAttributes]?: QBreadcrumbs[K] } & { [K in keyof QBreadcrumbs & keyof QBreadcrumbsAttributes as `attr:${K}`]?: QBreadcrumbsAttributes[K] } & { [K in keyof QBreadcrumbs & keyof QBreadcrumbsAttributes as `prop:${K}`]?: QBreadcrumbs[K] };
         "q-button": Omit<QButton, keyof QButtonAttributes> & { [K in keyof QButton & keyof QButtonAttributes]?: QButton[K] } & { [K in keyof QButton & keyof QButtonAttributes as `attr:${K}`]?: QButtonAttributes[K] } & { [K in keyof QButton & keyof QButtonAttributes as `prop:${K}`]?: QButton[K] };
         "q-card": Omit<QCard, keyof QCardAttributes> & { [K in keyof QCard & keyof QCardAttributes]?: QCard[K] } & { [K in keyof QCard & keyof QCardAttributes as `attr:${K}`]?: QCardAttributes[K] } & { [K in keyof QCard & keyof QCardAttributes as `prop:${K}`]?: QCard[K] };
         "q-carousel": Omit<QCarousel, keyof QCarouselAttributes> & { [K in keyof QCarousel & keyof QCarouselAttributes]?: QCarousel[K] } & { [K in keyof QCarousel & keyof QCarouselAttributes as `attr:${K}`]?: QCarouselAttributes[K] } & { [K in keyof QCarousel & keyof QCarouselAttributes as `prop:${K}`]?: QCarousel[K] };
@@ -6360,10 +6608,12 @@ declare namespace LocalJSX {
         "q-progress": Omit<QProgress, keyof QProgressAttributes> & { [K in keyof QProgress & keyof QProgressAttributes]?: QProgress[K] } & { [K in keyof QProgress & keyof QProgressAttributes as `attr:${K}`]?: QProgressAttributes[K] } & { [K in keyof QProgress & keyof QProgressAttributes as `prop:${K}`]?: QProgress[K] };
         "q-quantity-selector": Omit<QQuantitySelector, keyof QQuantitySelectorAttributes> & { [K in keyof QQuantitySelector & keyof QQuantitySelectorAttributes]?: QQuantitySelector[K] } & { [K in keyof QQuantitySelector & keyof QQuantitySelectorAttributes as `attr:${K}`]?: QQuantitySelectorAttributes[K] } & { [K in keyof QQuantitySelector & keyof QQuantitySelectorAttributes as `prop:${K}`]?: QQuantitySelector[K] };
         "q-radio-group": Omit<QRadioGroup, keyof QRadioGroupAttributes> & { [K in keyof QRadioGroup & keyof QRadioGroupAttributes]?: QRadioGroup[K] } & { [K in keyof QRadioGroup & keyof QRadioGroupAttributes as `attr:${K}`]?: QRadioGroupAttributes[K] } & { [K in keyof QRadioGroup & keyof QRadioGroupAttributes as `prop:${K}`]?: QRadioGroup[K] };
+        "q-range-slider": Omit<QRangeSlider, keyof QRangeSliderAttributes> & { [K in keyof QRangeSlider & keyof QRangeSliderAttributes]?: QRangeSlider[K] } & { [K in keyof QRangeSlider & keyof QRangeSliderAttributes as `attr:${K}`]?: QRangeSliderAttributes[K] } & { [K in keyof QRangeSlider & keyof QRangeSliderAttributes as `prop:${K}`]?: QRangeSlider[K] };
         "q-reel": Omit<QReel, keyof QReelAttributes> & { [K in keyof QReel & keyof QReelAttributes]?: QReel[K] } & { [K in keyof QReel & keyof QReelAttributes as `attr:${K}`]?: QReelAttributes[K] } & { [K in keyof QReel & keyof QReelAttributes as `prop:${K}`]?: QReel[K] };
         "q-scrollable": Omit<QScrollable, keyof QScrollableAttributes> & { [K in keyof QScrollable & keyof QScrollableAttributes]?: QScrollable[K] } & { [K in keyof QScrollable & keyof QScrollableAttributes as `attr:${K}`]?: QScrollableAttributes[K] } & { [K in keyof QScrollable & keyof QScrollableAttributes as `prop:${K}`]?: QScrollable[K] };
         "q-section": Omit<QSection, keyof QSectionAttributes> & { [K in keyof QSection & keyof QSectionAttributes]?: QSection[K] } & { [K in keyof QSection & keyof QSectionAttributes as `attr:${K}`]?: QSectionAttributes[K] } & { [K in keyof QSection & keyof QSectionAttributes as `prop:${K}`]?: QSection[K] };
         "q-sidepanel": Omit<QSidepanel, keyof QSidepanelAttributes> & { [K in keyof QSidepanel & keyof QSidepanelAttributes]?: QSidepanel[K] } & { [K in keyof QSidepanel & keyof QSidepanelAttributes as `attr:${K}`]?: QSidepanelAttributes[K] } & { [K in keyof QSidepanel & keyof QSidepanelAttributes as `prop:${K}`]?: QSidepanel[K] };
+        "q-skeleton": Omit<QSkeleton, keyof QSkeletonAttributes> & { [K in keyof QSkeleton & keyof QSkeletonAttributes]?: QSkeleton[K] } & { [K in keyof QSkeleton & keyof QSkeletonAttributes as `attr:${K}`]?: QSkeletonAttributes[K] } & { [K in keyof QSkeleton & keyof QSkeletonAttributes as `prop:${K}`]?: QSkeleton[K] };
         "q-slider": Omit<QSlider, keyof QSliderAttributes> & { [K in keyof QSlider & keyof QSliderAttributes]?: QSlider[K] } & { [K in keyof QSlider & keyof QSliderAttributes as `attr:${K}`]?: QSliderAttributes[K] } & { [K in keyof QSlider & keyof QSliderAttributes as `prop:${K}`]?: QSlider[K] };
         "q-stack": Omit<QStack, keyof QStackAttributes> & { [K in keyof QStack & keyof QStackAttributes]?: QStack[K] } & { [K in keyof QStack & keyof QStackAttributes as `attr:${K}`]?: QStackAttributes[K] } & { [K in keyof QStack & keyof QStackAttributes as `prop:${K}`]?: QStack[K] };
         "q-step-diagram": Omit<QStepDiagram, keyof QStepDiagramAttributes> & { [K in keyof QStepDiagram & keyof QStepDiagramAttributes]?: QStepDiagram[K] } & { [K in keyof QStepDiagram & keyof QStepDiagramAttributes as `attr:${K}`]?: QStepDiagramAttributes[K] } & { [K in keyof QStepDiagram & keyof QStepDiagramAttributes as `prop:${K}`]?: QStepDiagram[K] };
@@ -6384,7 +6634,7 @@ declare module "@stencil/core" {
     export namespace JSX {
         interface IntrinsicElements {
             /**
-             * Accordion API scaffold. Disclosure behavior and item coordination are deferred.
+             * Groups native disclosures while retaining summary keyboard and focus behavior.
              */
             "q-accordion": LocalJSX.IntrinsicElements["q-accordion"] & JSXBase.HTMLAttributes<HTMLQAccordionElement>;
             /**
@@ -6399,6 +6649,10 @@ declare module "@stencil/core" {
              * Generic banner shell. The media, copy and actions are supplied through slots; final layout is deferred.
              */
             "q-banner": LocalJSX.IntrinsicElements["q-banner"] & JSXBase.HTMLAttributes<HTMLQBannerElement>;
+            /**
+             * A wrapping navigation trail. The host application owns its links and routing.
+             */
+            "q-breadcrumbs": LocalJSX.IntrinsicElements["q-breadcrumbs"] & JSXBase.HTMLAttributes<HTMLQBreadcrumbsElement>;
             /**
              * Action button that renders a native button or anchor according to `href`.
              */
@@ -6547,6 +6801,10 @@ declare module "@stencil/core" {
              */
             "q-radio-group": LocalJSX.IntrinsicElements["q-radio-group"] & JSXBase.HTMLAttributes<HTMLQRadioGroupElement>;
             /**
+             * Two independently labelled, keyboard accessible handles on one numeric axis.
+             */
+            "q-range-slider": LocalJSX.IntrinsicElements["q-range-slider"] & JSXBase.HTMLAttributes<HTMLQRangeSliderElement>;
+            /**
              * Gallery layout for q-thumbnail children with an optional modal lightbox.
              */
             "q-reel": LocalJSX.IntrinsicElements["q-reel"] & JSXBase.HTMLAttributes<HTMLQReelElement>;
@@ -6562,6 +6820,10 @@ declare module "@stencil/core" {
              * Drawer, persistent panel, or hierarchical navigation side panel.
              */
             "q-sidepanel": LocalJSX.IntrinsicElements["q-sidepanel"] & JSXBase.HTMLAttributes<HTMLQSidepanelElement>;
+            /**
+             * Decorative loading placeholder. Announce loading once on the owning region.
+             */
+            "q-skeleton": LocalJSX.IntrinsicElements["q-skeleton"] & JSXBase.HTMLAttributes<HTMLQSkeletonElement>;
             /**
              * Single-value range input with a themed track, glowing thumb and optional value badge.
              */

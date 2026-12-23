@@ -1,0 +1,19 @@
+{
+  "tag": "q-breadcrumbs",
+  "variants": [],
+  "edgeCases": [],
+  "name": "Breadcrumbs",
+  "description": "A trail of application-owned links and the current location.",
+  "props": {
+    "label": {
+      "type": "text",
+      "default": "Breadcrumbs"
+    }
+  },
+  "slots": {
+    "default": {
+      "type": "html",
+      "default": "<a href=\"#library\">Library</a><a href=\"#guides\">Guides</a><span aria-current=\"page\">Introduction</span>"
+    }
+  }
+}

@@ -77,6 +77,12 @@ describe('q-step-diagram-item', () => {
     const pendingContent = pending.shadowRoot.querySelector('.step-content') as HTMLElement;
 
     expect(pendingContent.getAttribute('aria-disabled')).toBe('true');
+    const activate = vi.fn();
+    pending.addEventListener('qItemClick', activate);
+    pendingContent.click();
+    pendingContent.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter' }));
+    expect(pendingContent.tabIndex).toBe(-1);
+    expect(activate).not.toHaveBeenCalled();
     pending.remove();
   });
 

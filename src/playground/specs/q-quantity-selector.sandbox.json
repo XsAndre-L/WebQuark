@@ -46,6 +46,20 @@
         "horizontal",
         "vertical"
       ]
+    },
+    "inputLabel": {
+      "type": "text",
+      "default": "Quantity"
+    },
+    "incrementLabel": {
+      "type": "text"
+    },
+    "decrementLabel": {
+      "type": "text"
+    },
+    "disabled": {
+      "type": "boolean",
+      "default": false
     }
   },
   "variants": [

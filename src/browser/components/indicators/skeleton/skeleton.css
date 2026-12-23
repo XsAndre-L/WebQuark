@@ -1,0 +1,39 @@
+:host {
+  display: block;
+  min-width: 0;
+}
+
+div {
+  display: grid;
+  gap: .55em;
+  max-width: 100%;
+}
+
+span {
+  display: block;
+  height: .9em;
+  border-radius: var(--q-skeleton-radius, .3rem);
+  background-color: var(--q-skeleton-color, color-mix(in srgb, var(--q-fg-base, currentColor) 16%, transparent));
+}
+
+span:last-child:not(:first-child) {
+  width: 68%;
+}
+
+:host([shape='circle']) span {
+  height: auto;
+  aspect-ratio: 1;
+  border-radius: 50%;
+}
+
+:host([shape='block']) span {
+  height: 8rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  span { animation: pulse 1.6s ease-in-out infinite alternate; }
+}
+
+@keyframes pulse {
+  to { opacity: .52; }
+}

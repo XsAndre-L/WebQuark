@@ -140,5 +140,6 @@ export type {
 export type { QBannerHeight, QBannerAlignment } from './components/content/banner/banner.types';
 export type { QSectionLayout } from './components/layout/section/section.types';
 export type { QMediaKind, QMediaLoading } from './components/media/media/media.types';
+export type { QRangeValue } from './components/inputs/range-slider/range-slider';
 export type { QAccordionMode } from './components/data-display/accordion/accordion.types';
 export type { QSpace, QSize, QControlSize, QInputWidth, QSurface, QPreset } from './theme/tokens';

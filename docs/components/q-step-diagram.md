@@ -90,7 +90,7 @@ document.querySelector('#setup').addEventListener('qItemClick', (event) => {
 </script>
 ```
 
-The screenshot follows Create account. qItemClick belongs to the child, not this parent; pending children still emit it.
+The screenshot follows Create account. qItemClick belongs to the child, not this parent; pending and disabled children ignore activation.
 
 ## Behavior & accessibility
 

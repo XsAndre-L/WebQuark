@@ -13,6 +13,7 @@ Interactive step item for q-step-diagram sequences.
 
 | Property      | Attribute     | Description                                                                                                     | Type                                                                         | Default       |
 | ------------- | ------------- | --------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- | ------------- |
+| `disabled`    | `disabled`    | Disable an otherwise interactive step. Pending steps are always disabled.                                       | `boolean`                                                                    | `false`       |
 | `layout`      | `layout`      | <span style="color:red">**[DEPRECATED]**</span> Use orientation. Used only when orientation is unset.<br/><br/> | `"horizontal" \| "vertical"`                                                 | `'vertical'`  |
 | `lineStyle`   | `line-style`  |                                                                                                                 | `"dashed" \| "dotted" \| "none" \| "solid"`                                  | `'solid'`     |
 | `orientation` | `orientation` | Direction of the step. A q-step-diagram parent supplies its orientation; standalone default is vertical.        | `"horizontal" \| "vertical"`                                                 | `undefined`   |

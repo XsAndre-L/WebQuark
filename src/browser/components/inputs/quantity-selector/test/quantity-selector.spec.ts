@@ -39,6 +39,11 @@ describe('q-quantity-selector', () => {
     expect(input.getAttribute('aria-valuemin')).toBe('2');
     expect(input.getAttribute('aria-valuemax')).toBe('7');
     expect(input.getAttribute('aria-label')).toBe('Quantity');
+    el.inputLabel = 'Copies';
+    el.disabled = true;
+    await vi.waitFor(() => expect(input.getAttribute('aria-label')).toBe('Copies'));
+    expect(input.disabled).toBe(true);
+    expect(el.shadowRoot.querySelector('.quantity-btn-increment').getAttribute('aria-label')).toBe('Increment Copies');
 
     el.remove();
   });

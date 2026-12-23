@@ -7,7 +7,7 @@
 
 ## Overview
 
-Accordion API scaffold. Disclosure behavior and item coordination are deferred.
+Groups native disclosures while retaining summary keyboard and focus behavior.
 
 ## Properties
 
@@ -18,9 +18,9 @@ Accordion API scaffold. Disclosure behavior and item coordination are deferred.
 
 ## Slots
 
-| Slot | Description             |
-| ---- | ----------------------- |
-|      | Consumer-owned content. |
+| Slot | Description                                                   |
+| ---- | ------------------------------------------------------------- |
+|      | Direct details elements, each with a summary and its content. |
 
 
 ----------------------------------------------

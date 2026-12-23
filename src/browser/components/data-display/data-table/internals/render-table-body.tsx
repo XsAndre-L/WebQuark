@@ -3,6 +3,7 @@ import type { CollectionIdentity } from '../../../../utils/collection-identity';
 
 import { getDataTableCellSlotName, getDataTableRowGutterSlotName } from '../data-table-cell';
 import type { DataTableItem, DataTableRowAction, TableColumn } from '../data-table.types';
+import { getHeaderLabel } from './data-access';
 import { renderDataTableRowActions } from './render-row-actions';
 import type { DataTableModel, DataTableRowModel } from './table-model';
 
@@ -10,6 +11,7 @@ export interface RenderDataTableBodyOptions {
   model: DataTableModel;
   loading: boolean;
   twoLineRows?: boolean;
+  canStack?: boolean;
   onRowClick: (item: DataTableItem, index: number, event: MouseEvent) => void;
   onRowKeyDown: (item: DataTableItem, index: number, event: KeyboardEvent) => void;
   onRowCheckboxChange: (item: DataTableItem, index: number, event: Event) => void;
@@ -112,6 +114,9 @@ function renderDataTableRow(row: DataTableRowModel, options: RenderDataTableBody
             part={getCellPartNames(className)}
             role="gridcell"
           >
+            {options.canStack && (
+              <span class="cell-label" aria-hidden="true">{getHeaderLabel(columnModel.column)}</span>
+            )}
             {renderCellContent(row, columnModel.column, columnModel.identity, options)}
           </td>
         );

@@ -18,6 +18,7 @@ import { renderDataTableBody } from './internals/render-table-body';
 import { renderDataTableHead } from './internals/render-table-head';
 import { renderDataTableToolbar } from './internals/render-toolbar';
 import { isInteractiveDataTableTarget } from './internals/row-events';
+import { isDataTableColumnSortable } from './internals/sort';
 import { getDataTableModel } from './internals/table-model';
 import { getAllItemKeys, getSelectedItems, toggleSelectedKey } from './internals/selection';
 
@@ -63,6 +64,8 @@ export class QDataTable {
 
   /** Reserves two text lines per data cell; rich cells must fit the same content height. */
   @Prop({ reflect: true }) twoLineRows: boolean = false;
+  /** Stack labeled cells below 44rem. Grids with selection, sorting, action columns, custom gutters or fixed-height rows retain the scrollable layout. */
+  @Prop({ reflect: true }) stackOnNarrow: boolean = false;
 
   /** Inserts a divider whenever the returned group key changes. */
   @Prop() rowGroup?: DataTableRowGrouper;
@@ -273,9 +276,17 @@ export class QDataTable {
       sortDirection: this.sortDirection,
     });
 
+    // Keep interactive headers and structural cells visible in a conventional grid.
+    const canStack = this.stackOnNarrow
+      && !this.twoLineRows
+      && !model.selectable
+      && !model.rowActions.length
+      && (model.rowGutter === 'none' || model.rowGutter === 'blank')
+      && !model.columns.some(({ column }) => isDataTableColumnSortable(column, model.sortable));
+
     return (
       <div
-        class="table-container"
+        class={{ 'table-container': true, 'can-stack': canStack }}
         role="grid"
         aria-label={this.ariaLabel?.trim() || this.toolbarTitle?.trim() || 'Data table'}
       >
@@ -298,6 +309,7 @@ export class QDataTable {
               model,
               loading: this.loading,
               twoLineRows: this.twoLineRows,
+              canStack,
               onRowClick: (item, index, event) => this.handleRowClick(item, index, event),
               onRowKeyDown: (item, index, event) => this.handleRowKeyDown(item, index, event),
               onRowCheckboxChange: (item, index, event) => this.handleRowCheckboxChange(item, index, event),

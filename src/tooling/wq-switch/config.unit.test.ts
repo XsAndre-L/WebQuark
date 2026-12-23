@@ -63,10 +63,28 @@ it('does not inherit outside declared workspace membership or through a nested w
   expect(resolveSwitchConfig(standalone)).toBeUndefined();
 });
 
+it('keeps a relative sibling source portable and respects a shared config in Git', () => {
+  const { child, source } = fixture(['other']);
+  const ignore = join(child, '.gitignore');
+  const rules = '/.webquark/*\n!/.webquark/.webquark.json\n/node_modules/\n';
+  writeFileSync(ignore, rules);
+
+  setup(child, relative(child, source));
+
+  expect(readSwitchConfig(child)?.source).toBe('../../source');
+  expect(sourceFor(child)).toBe(source);
+  expect(readFileSync(ignore, 'utf8')).toBe(rules);
+
+  setup(child, source);
+  expect(readSwitchConfig(child)?.source).toBe(source);
+});
+
 it('reuses inherited config during setup without creating a duplicate or changing root bytes', () => {
   const { root, child, source } = fixture();
   const before = readFileSync(projectPaths(root).config, 'utf8');
-  setup(child); setup(child, source);
+  setup(child);
+  setup(child, source);
+  setup(child, relative(child, source));
   expect(readFileSync(projectPaths(root).config, 'utf8')).toBe(before);
   expect(existsSync(projectPaths(child).config)).toBe(false);
   expect(JSON.parse(readFileSync(join(child, 'package.json'), 'utf8')).scripts['wq-switch']).toBe('wq-switch');

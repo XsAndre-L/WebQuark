@@ -1,11 +1,11 @@
 {
   "tag": "q-accordion",
   "name": "Accordion",
-  "description": "API scaffold. The component projects its children. Native details elements supply the disclosure interaction in this example.",
+  "description": "Coordinates direct native disclosures.",
   "props": {
     "mode": {
       "type": "select",
-      "desc": "Reserved disclosure coordination mode",
+      "desc": "Keep one or several disclosures open",
       "default": "single",
       "options": [
         "single",
@@ -16,8 +16,7 @@
   "slots": {
     "default": {
       "type": "html",
-      "desc": "Consumer-owned disclosure content",
-      "default": "<details><summary>Shipping</summary>Ships in two days.</details><details><summary>Returns</summary>Returns are accepted within 30 days.</details>"
+      "default": "<details open><summary>Details</summary>Document information</details><details><summary>History</summary>Previous changes</details>"
     }
   },
   "variants": [

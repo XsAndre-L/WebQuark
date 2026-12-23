@@ -1,4 +1,4 @@
-import { focusFirstElement, getDeepActiveElement, safeFocus } from '../../../../utils/dom';
+import { focusFirstElement } from '../../../../utils/dom';
 import type { HandleDrawerOpenChangeOptions } from '../sidepanel.types';
 
 /** Only the drawer's own transform finishes its lifecycle, never a child's fade. */
@@ -39,7 +39,7 @@ function waitForDrawerTransition(element: HTMLElement, callback: () => void): ()
 }
 
 export function handleDrawerOpenChange(options: HandleDrawerOpenChangeOptions): () => void {
-  const { isOpen, drawerEl, previousActiveElement, setVisible, setAnimatedOpen, setPreviousActiveElement } = options;
+  const { isOpen, drawerEl, setVisible, setAnimatedOpen } = options;
   let cancelled = false;
   let firstFrame: number | undefined;
   let secondFrame: number | undefined;
@@ -62,7 +62,6 @@ export function handleDrawerOpenChange(options: HandleDrawerOpenChangeOptions): 
   };
 
   if (isOpen) {
-    if (!previousActiveElement) setPreviousActiveElement(getDeepActiveElement() as HTMLElement | null);
     setVisible(true);
     firstFrame = requestAnimationFrame(() => {
       firstFrame = undefined;
@@ -88,13 +87,10 @@ export function handleDrawerOpenChange(options: HandleDrawerOpenChangeOptions): 
         if (cancelled)
           return;
         setVisible(false);
-        safeFocus(previousActiveElement);
-        setPreviousActiveElement(null);
       });
     }
     else {
       setVisible(false);
-      setPreviousActiveElement(null);
     }
   }
   return cleanup;

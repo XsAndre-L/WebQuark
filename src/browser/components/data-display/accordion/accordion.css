@@ -1,1 +1,14 @@
-:host { display: block; min-width: 0; }
+:host {
+  display: block;
+  min-width: 0;
+  color: var(--q-fg-base, inherit);
+  font-family: var(--q-font-family, inherit);
+}
+
+::slotted(details) {
+  padding-block: var(--q-accordion-spacing, .75rem);
+}
+
+::slotted(details:not(:first-child)) {
+  border-block-start: 1px solid var(--q-border-color, currentColor);
+}

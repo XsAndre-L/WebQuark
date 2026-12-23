@@ -22,6 +22,8 @@ export class QReel {
   /** Opens the built-in lightbox when thumbnails emit `qMaximize`. */
   @Prop() lightbox: boolean = true;
 
+  /** Zero-based thumbnail selected by activation or viewer navigation, including when the viewer is disabled. */
+  @Event() qSelect!: EventEmitter<number>;
   @Event() qLightboxOpen!: EventEmitter<void>;
   @Event() qLightboxClose!: EventEmitter<void>;
   @Element() el!: HTMLElement;
@@ -69,6 +71,9 @@ export class QReel {
 
   @Listen('qMaximize')
   handleThumbnailMaximize(event: CustomEvent<QThumbnailMaximizeDetail>) {
+    const index = this.getThumbnails().indexOf(event.detail.triggerEl as QReelThumbnailElement);
+    if (index >= 0) this.qSelect.emit(index);
+
     if (!this.lightbox) return;
     if (!this.activeMedia) this.openingThumbnail = event.detail.triggerEl;
 
@@ -174,6 +179,7 @@ export class QReel {
         alt: thumb.alt,
         triggerEl: thumb,
       };
+      this.qSelect.emit(index);
     }
   }
 
@@ -206,7 +212,7 @@ export class QReel {
             aria-label={this.activeMedia.label || 'Media Viewer'}
             tabindex="-1"
           >
-            <button class="lightbox-close" onClick={this.handleCloseButtonClick} aria-label="Close viewer" ref={(el) => (this.closeButtonRef = el)}>
+            <button type="button" class="lightbox-close" onClick={this.handleCloseButtonClick} aria-label="Close viewer" ref={(el) => (this.closeButtonRef = el)}>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <line x1="18" y1="6" x2="6" y2="18" />
                 <line x1="6" y1="6" x2="18" y2="18" />
@@ -214,7 +220,7 @@ export class QReel {
             </button>
 
             {hasPrev && (
-              <button class="lightbox-prev" onClick={this.handlePreviousClick} aria-label="Previous media">
+              <button type="button" class="lightbox-prev" onClick={this.handlePreviousClick} aria-label="Previous media">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                   <polyline points="15 18 9 12 15 6" />
                 </svg>
@@ -222,7 +228,7 @@ export class QReel {
             )}
 
             {hasNext && (
-              <button class="lightbox-next" onClick={this.handleNextClick} aria-label="Next media">
+              <button type="button" class="lightbox-next" onClick={this.handleNextClick} aria-label="Next media">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                   <polyline points="9 18 15 12 9 6" />
                 </svg>

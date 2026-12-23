@@ -27,6 +27,8 @@ export class QStepDiagramItem {
   /** @deprecated Use orientation. Used only when orientation is unset. */
   @Prop({ reflect: true, mutable: true }) layout: QStepDiagramItemLayout = 'vertical';
 
+  /** Disable an otherwise interactive step. Pending steps are always disabled. */
+  @Prop({ reflect: true }) disabled: boolean = false;
   @Prop({ reflect: true }) status: QStepDiagramItemStatus = 'completed';
 
   /** Emitted when the focusable step content is clicked or activated with Enter/Space. */
@@ -34,16 +36,19 @@ export class QStepDiagramItem {
 
   // =================== [5] EVENT HANDLERS & INTERNAL METHODS ===================
 
+  private get inactive() {
+    return this.disabled || this.status === 'pending';
+  }
+
   private handleTrigger = (e: Event) => {
     e.stopPropagation();
-    this.qItemClick.emit();
+    if (!this.inactive) this.qItemClick.emit();
   };
 
   private handleKeyDown = (e: KeyboardEvent) => {
     if (isStepDiagramItemActivationKey(e.key)) {
       e.preventDefault();
-      e.stopPropagation();
-      this.qItemClick.emit();
+      this.handleTrigger(e);
     }
   };
 
@@ -64,15 +69,15 @@ export class QStepDiagramItem {
         </div>
 
         {/* Content Box - focusable */}
-        <div 
-          class="step-content" 
-          onClick={this.handleTrigger} 
+        <div
+          class="step-content"
+          onClick={this.handleTrigger}
           onKeyDown={this.handleKeyDown}
-          tabindex="0"
+          tabindex={this.inactive ? -1 : 0}
           role="button"
           part="content"
           aria-current={this.status === 'active' ? 'step' : undefined}
-          aria-disabled={this.status === 'pending' ? 'true' : undefined}
+          aria-disabled={this.inactive ? 'true' : undefined}
         >
           <div class="step-title" part="title">
             <slot name="title" />

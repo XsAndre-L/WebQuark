@@ -23,10 +23,11 @@ Install the consumer's dependencies first. Declare matching WebQuark versions:
 `@webquark/tooling` can be used directly. Angular and React remain optional.
 The switcher stages core's browser/tooling dependencies and wrappers' browser
 dependency even when the consumer does not declare those dependencies directly.
-Then run:
+For a consumer in `App/frontend` with `App` and `WebQuark` in the same parent
+directory, run these commands from `App/frontend`.
 
 ```powershell
-bun run wq-setup --source "D:\Dev\PurelyIT\WebQuark"
+bun run wq-setup --source "../../WebQuark"
 bun run wq-switch local
 bun run wq-switch status
 ```
@@ -41,16 +42,25 @@ Setup writes `.webquark/.webquark.json` with settings inside `"wq-switch"`:
 {
   "wq-switch": {
     "version": 1,
-    "source": "D:\\Dev\\PurelyIT\\WebQuark",
+    "source": "../../WebQuark",
     "preferredVersion": "1.1.0-dev.7"
   }
 }
 ```
 
 Without `--source`, setup creates an empty source setting. Fill it in before
-running `local` or `build`. Relative source paths resolve from the consuming
-configuration owner's directory (the parent of `.webquark`), even when a child
-consumer inherits that configuration.
+running `local` or `build`. Setup validates relative paths and saves them with
+forward slashes. Absolute paths stay absolute. The switcher resolves the source
+from the directory that owns `.webquark`, even for an inheriting child consumer.
+
+To share a relative source through Git, replace `/.webquark/` in the consumer's
+`.gitignore` with the two rules below. Keep generated packages and switch state
+local to each checkout.
+
+```gitignore
+/.webquark/*
+!/.webquark/.webquark.json
+```
 
 ### Shared workspace configuration
 

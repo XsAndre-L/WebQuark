@@ -1,0 +1,33 @@
+:host {
+  display: block;
+  min-width: 0;
+  font: inherit;
+  color: var(--q-fg-muted, inherit);
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  row-gap: .375rem;
+}
+
+::slotted(*) {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+::slotted(:not(:first-child)) {
+  margin-inline-start: .55rem;
+  padding-inline-start: 1rem;
+  background: linear-gradient(110deg, transparent 42%, var(--q-border-color, currentColor) 44% 56%, transparent 58%) no-repeat left center / .5rem 1em;
+}
+
+:host(:dir(rtl)) ::slotted(:not(:first-child)) {
+  background-position: right center;
+}
+
+::slotted([aria-current="page"]) {
+  color: var(--q-fg-base, inherit);
+  font-weight: 600;
+}

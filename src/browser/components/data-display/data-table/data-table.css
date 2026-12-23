@@ -16,6 +16,63 @@
   overflow: hidden;
 }
 
+.table-container.can-stack {
+  box-sizing: border-box;
+  container-type: inline-size;
+}
+
+.cell-label {
+  display: none;
+}
+
+@container (max-width: 44rem) {
+  .can-stack .table-el,
+  .can-stack tbody,
+  .can-stack .row-el {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .can-stack thead {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .can-stack .row-el {
+    padding: var(--q-padding-sm, 0.5rem);
+  }
+
+  .can-stack .row-el td:not(.cell-row-gutter) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr);
+    align-items: center;
+    gap: var(--q-padding-sm, 0.5rem);
+    position: static;
+    overflow-wrap: anywhere;
+    white-space: normal;
+    background: transparent;
+  }
+
+  .can-stack .cell-label {
+    display: block;
+    color: var(--q-fg-muted, inherit);
+    font-weight: 600;
+  }
+
+  .can-stack .cell-row-gutter {
+    display: none;
+  }
+
+  .can-stack .row-el td > slot {
+    display: block;
+    min-width: 0;
+  }
+}
+
 .table-scroll-area {
   width: 100%;
   overflow: auto;

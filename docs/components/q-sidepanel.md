@@ -154,7 +154,7 @@ Nav items are role=button elements with Tab stops and Enter/Space activation; th
 
 When a persistent panel or hidden navigation sidebar closes with focus inside its content, focus moves to its built-in control before the content becomes inert. With `collapseControl="none"`, focus is released; the application should return it to its external trigger. Rail icons remain in the keyboard order.
 
-An already-open drawer focuses its first focusable descendant after load. A later open change records prior focus and focuses the first control after its transition; close restores recorded focus. Tab/Shift+Tab wrap among focusable descendants when present. The drawer itself has tabindex=-1 as a focus fallback, but an empty drawer has no loopable descendants for the Tab trap. Closed drawer content is inert. Provide a labelled close action. Background content is not made inert and no document scroll lock is implemented. Changing variant while already open does not rerun the open watcher; choose variant before opening.
+An already-open drawer focuses its first focusable descendant after load. A later open change records prior focus and focuses the first control after its transition; close restores recorded focus. Tab/Shift+Tab wrap among focusable descendants when present. The drawer is the fallback Tab target when empty. Provide a labelled close action. The top drawer isolates its background and locks document scrolling. Closing, switching variants or removing the drawer releases its lock.
 
 ### Labels and announcements
 

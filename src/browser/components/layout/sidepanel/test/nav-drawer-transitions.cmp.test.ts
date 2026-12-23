@@ -118,3 +118,25 @@ describe('drawer transitions', () => {
     expect(getComputedStyle(el.shadowRoot!.querySelector('.sidepanel-drawer')!).transitionDuration).toBe('0.6s');
   });
 });
+
+it('restores the existing background and scroll policy after the last drawer closes', async () => {
+  const page = document.createElement('main');
+  const hidden = document.createElement('aside');
+  hidden.inert = true;
+  document.body.append(page, hidden);
+  const original = document.documentElement.style.overflow;
+
+  const outer = await mount({ variant: 'drawer', open: true });
+  expect(page.inert).toBe(true);
+  expect(document.documentElement.style.overflow).toBe('hidden');
+  const inner = await mount({ variant: 'drawer', open: true });
+  expect(outer.inert).toBe(true);
+
+  inner.remove();
+  expect(outer.inert).toBe(false);
+  expect(page.inert).toBe(true);
+  outer.remove();
+  expect(page.inert).toBe(false);
+  expect(hidden.inert).toBe(true);
+  expect(document.documentElement.style.overflow).toBe(original);
+});

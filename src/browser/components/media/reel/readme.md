@@ -19,10 +19,11 @@ Gallery layout for q-thumbnail children with an optional modal lightbox.
 
 ## Events
 
-| Event            | Description | Type                |
-| ---------------- | ----------- | ------------------- |
-| `qLightboxClose` |             | `CustomEvent<void>` |
-| `qLightboxOpen`  |             | `CustomEvent<void>` |
+| Event            | Description                                                                                              | Type                  |
+| ---------------- | -------------------------------------------------------------------------------------------------------- | --------------------- |
+| `qLightboxClose` |                                                                                                          | `CustomEvent<void>`   |
+| `qLightboxOpen`  |                                                                                                          | `CustomEvent<void>`   |
+| `qSelect`        | Zero-based thumbnail selected by activation or viewer navigation, including when the viewer is disabled. | `CustomEvent<number>` |
 
 
 ## Slots

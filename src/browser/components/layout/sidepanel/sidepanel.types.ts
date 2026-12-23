@@ -34,10 +34,8 @@ export interface QSidepanelCollapsedChangeDetail {
 export interface HandleDrawerOpenChangeOptions {
   isOpen: boolean;
   drawerEl: HTMLDivElement | undefined;
-  previousActiveElement: HTMLElement | null;
   setVisible: (visible: boolean) => void;
   setAnimatedOpen: (animatedOpen: boolean) => void;
-  setPreviousActiveElement: (el: HTMLElement | null) => void;
 }
 
 export interface RenderNavItemsOptions {

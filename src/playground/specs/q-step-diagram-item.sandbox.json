@@ -42,6 +42,10 @@
         "vertical",
         "horizontal"
       ]
+    },
+    "disabled": {
+      "type": "boolean",
+      "default": false
     }
   },
   "slots": {

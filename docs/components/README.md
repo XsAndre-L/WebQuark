@@ -69,6 +69,7 @@ Choose a component's primary category by the situation in which developers usual
 | `q-dialog` | Overlays | [Guide](./q-dialog.md) | [API](../../src/browser/components/overlays/dialog/readme.md) |
 | `q-dropdown` | Forms & inputs | [Guide](./q-dropdown.md) | [API](../../src/browser/components/inputs/dropdown/readme.md) |
 | `q-form` | Forms & inputs | [Guide](./q-form.md) | [API](../../src/browser/components/inputs/form/readme.md) |
+| `q-breadcrumbs` | Layout | [Guide](./q-breadcrumbs.md) | [API](../../src/browser/components/layout/breadcrumbs/readme.md) |
 | `q-grid` | Layout | [Guide](./q-grid.md) | [API](../../src/browser/components/layout/grid/readme.md) |
 | `q-icon` | Media | [Guide](./q-icon.md) | [API](../../src/browser/components/media/icon/readme.md) |
 | `q-image-comparison` | Media | [Guide](./q-image-comparison.md) | [API](../../src/browser/components/media/image-comparison/readme.md) |
@@ -81,8 +82,10 @@ Choose a component's primary category by the situation in which developers usual
 | `q-navbar` | Layout | [Guide](./q-navbar.md) | [API](../../src/browser/components/layout/navbar/readme.md) |
 | `q-pagination` | Data display | [Guide](./q-pagination.md) | [API](../../src/browser/components/data-display/pagination/readme.md) |
 | `q-panel` | Layout | [Guide](./q-panel.md) | [API](../../src/browser/components/layout/panel/readme.md) |
+| `q-skeleton` | Indicators | [Guide](./q-skeleton.md) | [API](../../src/browser/components/indicators/skeleton/readme.md) |
 | `q-progress` | Indicators | [Guide](./q-progress.md) | [API](../../src/browser/components/indicators/progress/readme.md) |
 | `q-quantity-selector` | Forms & inputs | [Guide](./q-quantity-selector.md) | [API](../../src/browser/components/inputs/quantity-selector/readme.md) |
+| `q-range-slider` | Forms & inputs | [Guide](./q-range-slider.md) | [API](../../src/browser/components/inputs/range-slider/readme.md) |
 | `q-radio-group` | Forms & inputs | [Guide](./q-radio-group.md) | [API](../../src/browser/components/inputs/radio-group/readme.md) |
 | `q-reel` | Media | [Guide](./q-reel.md) | [API](../../src/browser/components/media/reel/readme.md) |
 | `q-scrollable` | Layout | [Guide](./q-scrollable.md) | [API](../../src/browser/components/layout/scrollable/readme.md) |

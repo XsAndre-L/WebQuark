@@ -7,7 +7,7 @@ This inventory follows current public component declarations. Documentation cove
 | Component | Category | Implementation status | Guide |
 | :--- | :--- | :--- | :--- |
 | `q-control-group` | Layout | Implemented locally; focused checks passed | [Guide](./components/q-control-group.md) |
-| `q-accordion` | Data display | Public scaffold; behavior incomplete | [Guide](./components/q-accordion.md) |
+| `q-accordion` | Data display | Implemented | [Guide](./components/q-accordion.md) |
 | `q-alert` | Communication | Implemented; see guide limitations | [Guide](./components/q-alert.md) |
 | `q-avatar` | Media | Implemented; see guide limitations | [Guide](./components/q-avatar.md) |
 | `q-banner` | Content | Public scaffold; behavior incomplete | [Guide](./components/q-banner.md) |
@@ -20,6 +20,7 @@ This inventory follows current public component declarations. Documentation cove
 | `q-dialog` | Overlays | Implemented; see guide limitations | [Guide](./components/q-dialog.md) |
 | `q-dropdown` | Forms & inputs | Implemented; see guide limitations | [Guide](./components/q-dropdown.md) |
 | `q-form` | Forms & inputs | Implemented; see guide limitations | [Guide](./components/q-form.md) |
+| `q-breadcrumbs` | Layout | Implemented | [Guide](./components/q-breadcrumbs.md) |
 | `q-grid` | Layout | Implemented; see guide limitations | [Guide](./components/q-grid.md) |
 | `q-icon` | Media | Implemented; see guide limitations | [Guide](./components/q-icon.md) |
 | `q-image-comparison` | Media | Implemented; see guide limitations | [Guide](./components/q-image-comparison.md) |
@@ -31,16 +32,18 @@ This inventory follows current public component declarations. Documentation cove
 | `q-navbar` | Layout | Implemented; see guide limitations | [Guide](./components/q-navbar.md) |
 | `q-pagination` | Data display | Implemented; see guide limitations | [Guide](./components/q-pagination.md) |
 | `q-panel` | Layout | Implemented; see guide limitations | [Guide](./components/q-panel.md) |
+| `q-skeleton` | Indicators | Implemented | [Guide](./components/q-skeleton.md) |
 | `q-progress` | Indicators | Implemented; see guide limitations | [Guide](./components/q-progress.md) |
 | `q-quantity-selector` | Forms & inputs | Implemented; see guide limitations | [Guide](./components/q-quantity-selector.md) |
+| `q-range-slider` | Forms & inputs | Implemented | [Guide](./components/q-range-slider.md) |
 | `q-radio-group` | Forms & inputs | Implemented; see guide limitations | [Guide](./components/q-radio-group.md) |
-| `q-reel` | Media | Implemented; viewer focus limitations | [Guide](./components/q-reel.md) |
+| `q-reel` | Media | Implemented | [Guide](./components/q-reel.md) |
 | `q-scrollable` | Layout | Implemented; see guide limitations | [Guide](./components/q-scrollable.md) |
 | `q-section` | Layout | Public scaffold; behavior incomplete | [Guide](./components/q-section.md) |
 | `q-sidepanel` | Layout | Implemented; drawer transition and resize limitations | [Guide](./components/q-sidepanel.md) |
 | `q-stack` | Layout | Implemented; see guide limitations | [Guide](./components/q-stack.md) |
 | `q-step-diagram` | Indicators | Implemented; see guide limitations | [Guide](./components/q-step-diagram.md) |
-| `q-step-diagram-item` | Indicators | Implemented; pending state still permits activation | [Guide](./components/q-step-diagram-item.md) |
+| `q-step-diagram-item` | Indicators | Implemented | [Guide](./components/q-step-diagram-item.md) |
 | `q-syntax-box` | Data display | Code display, editing and automatic tabs | [Guide](./components/q-syntax-box.md) |
 | `q-syntax-view` | Data display | Read-only or editable content for a Syntax Box | [Composing views](./components/q-syntax-box.md#switch-between-views) |
 | `q-tabs` | Layout | Implemented; see guide limitations | [Guide](./components/q-tabs.md) |

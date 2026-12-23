@@ -6,10 +6,10 @@ Shared [foundation rules](../foundation.md) define inherited control sizes, layo
 
 ### `q-accordion`
 
-`q-accordion` is a public content scaffold that currently projects consumer-owned content without disclosure behavior.
+`q-accordion` coordinates direct native disclosures in single or multiple mode.
 
 - [Authored guide](./q-accordion.md) · [Generated API](../../src/browser/components/data-display/accordion/readme.md)
-- Status: Public scaffold; behavior incomplete.
+- Status: Implemented.
 
 ### `q-alert`
 
@@ -95,6 +95,13 @@ Shared [foundation rules](../foundation.md) define inherited control sizes, layo
 - [Authored guide](./q-form.md) · [Generated API](../../src/browser/components/inputs/form/readme.md)
 - Status: Implemented; see guide limitations.
 
+### `q-breadcrumbs`
+
+A navigation landmark for a sequence of links.
+
+- [Authored guide](./q-breadcrumbs.md) · [Generated API](../../src/browser/components/layout/breadcrumbs/readme.md)
+- Status: Implemented.
+
 ### `q-grid`
 
 `q-grid` arranges content in a responsive grid constrained by a maximum column count.
@@ -172,6 +179,13 @@ Shared [foundation rules](../foundation.md) define inherited control sizes, layo
 - [Authored guide](./q-panel.md) · [Generated API](../../src/browser/components/layout/panel/readme.md)
 - Status: Implemented; see guide limitations.
 
+### `q-skeleton`
+
+Reserves space while a region loads.
+
+- [Authored guide](./q-skeleton.md) · [Generated API](../../src/browser/components/indicators/skeleton/readme.md)
+- Status: Implemented.
+
 ### `q-progress`
 
 `q-progress` shows how much of a task is complete as a horizontal bar or a circular ring.
@@ -186,6 +200,13 @@ Shared [foundation rules](../foundation.md) define inherited control sizes, layo
 - [Authored guide](./q-quantity-selector.md) · [Generated API](../../src/browser/components/inputs/quantity-selector/readme.md)
 - Status: Implemented; see guide limitations.
 
+### `q-range-slider`
+
+Selects a pair of numeric endpoints using keyboard or pointer controls.
+
+- [Authored guide](./q-range-slider.md) · [Generated API](../../src/browser/components/inputs/range-slider/readme.md)
+- Status: Implemented.
+
 ### `q-radio-group`
 
 `q-radio-group` chooses one value from a short set of connected radio options.
@@ -198,7 +219,7 @@ Shared [foundation rules](../foundation.md) define inherited control sizes, layo
 `q-reel` arranges thumbnail children in a grid or scrolling row and can open a built-in media viewer.
 
 - [Authored guide](./q-reel.md) · [Generated API](../../src/browser/components/media/reel/readme.md)
-- Status: Implemented; viewer focus limitations.
+- Status: Implemented.
 
 ### `q-scrollable`
 
@@ -240,7 +261,7 @@ Shared [foundation rules](../foundation.md) define inherited control sizes, layo
 `q-step-diagram-item` renders a focusable step with a decorative badge, connector, title, and body.
 
 - [Authored guide](./q-step-diagram-item.md) · [Generated API](../../src/browser/components/indicators/step-diagram-item/readme.md)
-- Status: Implemented; pending state still permits activation.
+- Status: Implemented.
 
 ### `q-syntax-box`
 

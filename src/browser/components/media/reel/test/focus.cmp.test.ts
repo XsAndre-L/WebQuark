@@ -16,6 +16,8 @@ it('focuses the viewer on first open and restores the opening thumbnail after na
     return thumbnail;
   });
 
+  const selected = vi.fn();
+  reel.addEventListener('qSelect', event => selected(event.detail));
   reel.append(...thumbnails);
   document.body.append(reel);
 
@@ -31,6 +33,7 @@ it('focuses the viewer on first open and restores the opening thumbnail after na
   await userEvent.keyboard('{ArrowRight}');
   await vi.waitFor(() => expect(reel.shadowRoot?.querySelector('[role="dialog"]')?.getAttribute('aria-label')).toBe('Second image'));
 
+  expect(selected.mock.calls).toEqual([[0], [1]]);
   await userEvent.keyboard('{Escape}');
   await vi.waitFor(() => {
     expect(reel.shadowRoot?.querySelector('[role="dialog"]')).toBeNull();

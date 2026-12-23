@@ -1,0 +1,44 @@
+{
+  "tag": "q-skeleton",
+  "variants": [
+    {
+      "name": "Circle",
+      "props": {
+        "shape": "circle",
+        "width": "3rem"
+      }
+    },
+    {
+      "name": "Block",
+      "props": {
+        "shape": "block",
+        "height": "6rem"
+      }
+    }
+  ],
+  "edgeCases": [],
+  "name": "Skeleton",
+  "description": "Decorative placeholder for loading content.",
+  "props": {
+    "shape": {
+      "type": "select",
+      "options": [
+        "line",
+        "block",
+        "circle"
+      ],
+      "default": "line"
+    },
+    "rows": {
+      "type": "number",
+      "default": 3
+    },
+    "width": {
+      "type": "text",
+      "default": "100%"
+    },
+    "height": {
+      "type": "text"
+    }
+  }
+}

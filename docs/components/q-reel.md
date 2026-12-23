@@ -110,7 +110,7 @@ There is no public show/close method or current-index property. A false lightbox
 | Escape | Close the active viewer. |
 | Tab / Shift+Tab | Trap focus within the viewer when a Tab event is handled. |
 
-The code attempts delayed focus on the close button and restoration to the thumbnail host. Initial opening captures the button reference before the new viewer renders, and thumbnail hosts are not inherently focusable; do not rely on successful initial focus/restoration. The application may need to move focus explicitly.
+Opening the lightbox focuses Close after the viewer renders. Closing restores focus to the thumbnail that opened it, including after navigation. Listen for qSelect to receive the zero-based thumbnail index on activation or navigation. Selection also works with lightbox disabled.
 
 ### Labels and announcements
 

@@ -93,7 +93,7 @@ Tab reaches the decrement/input/increment controls in rendered order. ArrowUp/Ar
 
 ### Labels and announcements
 
-The input has role=spinbutton and fixed aria-label “Quantity”. Buttons are named “Increment quantity” and “Decrement quantity”. aria-valuenow is present only for finite value; min/max ARIA are emitted whenever the corresponding bound is not null/undefined. There is no public per-control label property; adjacent visible context does not replace that internal accessible name. No live region is created.
+The spinbutton uses inputLabel, defaulting to Quantity. Increment and decrement labels include that name. Override each using incrementLabel or decrementLabel for localized labels. Set disabled to lock all three controls.
 
 ### Forms
 
@@ -101,7 +101,7 @@ This is not form-associated and exposes no name, required, disabled, or validity
 
 ### Limitations and compatibility
 
-Use finite min/max with min ≤ max and a positive finite step. Bounds consider any non-null value present, so NaN/Infinity constraints can propagate invalid results; step is not normalized. There is no snap-to-step rounding. The input removes its default outline without adding a custom focus indicator; a supported part rule can add one. No reduced-motion override exists.
+Use finite min/max with min ≤ max and a positive finite step. Bounds consider any non-null value present, so NaN/Infinity constraints can propagate invalid results; step is not normalized. There is no snap-to-step rounding. The input and step buttons use --q-focus-ring for keyboard focus. No reduced-motion override exists.
 
 ## Styling
 

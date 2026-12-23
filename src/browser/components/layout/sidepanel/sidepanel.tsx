@@ -13,9 +13,10 @@ import {
   PanelTopClose,
   PanelTopOpen,
 } from '@lucide/icons';
-import { focusFirstElement, getDeepActiveElement, handleTabTrap, safeFocus } from '../../../utils/dom';
+import { focusFirstElement, getDeepActiveElement, getFocusableElements, handleTabTrap, safeFocus } from '../../../utils/dom';
 import type { QIconDefinition } from '../../media/icon/icon.types';
 import { handleDrawerOpenChange } from './internals/drawer';
+import { activeDrawer, lockDrawerBackground } from './internals/modal-background';
 import { seedExpandedGroups, toggleGroup } from './internals/groups';
 import { renderNavItems } from './internals/nav-items';
 import type {
@@ -152,6 +153,7 @@ export class QSidepanel {
 
   private previousActiveElement: HTMLElement | null = null;
   private drawerOpenCleanup?: () => void;
+  private releaseBackground?: () => void;
   private hasUserToggledGroups = false;
 
   // ========================= [3] LIFECYCLE & WATCHERS ==========================
@@ -173,17 +175,25 @@ export class QSidepanel {
   componentDidLoad() {
     this.updatePersistentSizing();
     if (this.variant === 'drawer' && this.open) {
-      this.previousActiveElement = getDeepActiveElement() as HTMLElement | null;
+      this.captureDrawer();
       focusFirstElement(this.drawerEl);
     }
   }
 
   connectedCallback() {
     if (this.persistentShell) this.updatePersistentSizing();
+    if (this.drawerEl && this.variant === 'drawer' && this.open) {
+      this.captureDrawer();
+      focusFirstElement(this.drawerEl);
+    }
   }
 
   componentDidUpdate() {
     this.updatePersistentSizing();
+    if (this.variant === 'drawer' && this.open && !this.releaseBackground) {
+      this.captureDrawer();
+      focusFirstElement(this.drawerEl);
+    }
   }
 
   @Listen('resize', { target: 'window' })
@@ -241,27 +251,51 @@ export class QSidepanel {
 
   disconnectedCallback() {
     this.clearDrawerOpenCleanup();
+    this.releaseDrawer();
     this.panelParentObserver?.disconnect();
     this.panelParentObserver = undefined;
+  }
+
+  private captureDrawer() {
+    if (this.releaseBackground) return;
+    this.previousActiveElement ??= getDeepActiveElement() as HTMLElement | null;
+    this.releaseBackground = lockDrawerBackground(this.host);
+  }
+
+  private releaseDrawer() {
+    const restore = activeDrawer(this.host);
+    this.releaseBackground?.();
+    this.releaseBackground = undefined;
+    if (restore) safeFocus(this.previousActiveElement);
+    this.previousActiveElement = null;
+  }
+
+  @Watch('variant')
+  variantChanged() {
+    this.clearDrawerOpenCleanup();
+    this.releaseDrawer();
+    this.isVisible = this.variant === 'drawer' && this.open;
+    this.isAnimatedOpen = this.isVisible;
   }
 
   @Watch('open')
   handleOpenChange(isOpen: boolean) {
     if (this.variant !== 'drawer') return;
     this.clearDrawerOpenCleanup();
+    if (isOpen) this.captureDrawer();
     if (!isOpen && !this.isAnimatedOpen) {
       this.isVisible = false;
-      safeFocus(this.previousActiveElement);
-      this.previousActiveElement = null;
+      this.releaseDrawer();
       return;
     }
     this.drawerOpenCleanup = handleDrawerOpenChange({
       isOpen,
       drawerEl: this.drawerEl,
-      previousActiveElement: this.previousActiveElement,
-      setVisible: (visible) => { this.isVisible = visible; },
+      setVisible: (visible) => {
+        this.isVisible = visible;
+        if (!visible) this.releaseDrawer();
+      },
       setAnimatedOpen: (animatedOpen) => { this.isAnimatedOpen = animatedOpen; },
-      setPreviousActiveElement: (el) => { this.previousActiveElement = el; },
     });
   }
 
@@ -284,7 +318,8 @@ export class QSidepanel {
 
   @Listen('keydown', { target: 'window' })
   handleGlobalKeyDown(event: KeyboardEvent) {
-    if (this.variant === 'drawer' && this.open && event.key === 'Escape') {
+    if (this.variant === 'drawer' && this.open && event.key === 'Escape' && !event.defaultPrevented && activeDrawer(this.host)) {
+      event.preventDefault();
       this.handleClose();
     }
   }
@@ -296,6 +331,12 @@ export class QSidepanel {
 
   private handleKeyDown = (e: KeyboardEvent) => {
     if (this.variant === 'drawer' && e.key === 'Tab' && this.open && this.drawerEl) {
+      if (!activeDrawer(this.host)) return;
+      if (!getFocusableElements(this.drawerEl).length) {
+        e.preventDefault();
+        safeFocus(this.drawerEl);
+        return;
+      }
       handleTabTrap(e, this.drawerEl);
     }
   };

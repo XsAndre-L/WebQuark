@@ -36,6 +36,14 @@ export class QQuantitySelector {
   /** @deprecated Use orientation. Used only when orientation is unset. */
   @Prop({ reflect: true }) variant: QQuantitySelectorVariant = 'horizontal';
 
+  /** Prevent edits while an owning form is busy. */
+  @Prop({ reflect: true }) disabled: boolean = false;
+
+  /** Accessible name of the numeric field. */
+  @Prop() inputLabel: string = 'Quantity';
+  @Prop() decrementLabel?: string;
+  @Prop() incrementLabel?: string;
+
   @Event() qChange!: EventEmitter<number>;
 
   @Event() qFocus!: EventEmitter<FocusEvent>;
@@ -100,7 +108,7 @@ export class QQuantitySelector {
   };
 
   private handleBlur = (ev: FocusEvent) => {
-    this.reconcileValue();
+    if (!this.disabled) this.reconcileValue();
     this.qBlur.emit(ev);
   };
 
@@ -117,6 +125,8 @@ export class QQuantitySelector {
   };
 
   private handleKeyDown = (ev: KeyboardEvent) => {
+    if (this.disabled) return;
+
     if (ev.key === 'ArrowUp') {
       ev.preventDefault();
       this.increment();
@@ -154,8 +164,16 @@ export class QQuantitySelector {
     const isMinDisabled = hasFiniteValue && hasQuantityBound(this.min) && finiteValue <= this.min;
     const isMaxDisabled = hasFiniteValue && hasQuantityBound(this.max) && finiteValue >= this.max;
 
+    const label = this.inputLabel?.trim() || 'Quantity';
+    const subject = label === 'Quantity' ? 'quantity' : label;
     const decBtn = (
-      <button type="button" class="quantity-btn quantity-btn-decrement" onClick={this.decrement} disabled={isMinDisabled} aria-label="Decrement quantity">
+      <button
+        type="button"
+        class="quantity-btn quantity-btn-decrement"
+        onClick={this.decrement}
+        disabled={this.disabled || isMinDisabled}
+        aria-label={this.decrementLabel || 'Decrement ' + subject}
+      >
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="btn-icon" aria-hidden="true">
           <line x1="5" y1="12" x2="19" y2="12"></line>
         </svg>
@@ -163,7 +181,13 @@ export class QQuantitySelector {
     );
 
     const incBtn = (
-      <button type="button" class="quantity-btn quantity-btn-increment" onClick={this.increment} disabled={isMaxDisabled} aria-label="Increment quantity">
+      <button
+        type="button"
+        class="quantity-btn quantity-btn-increment"
+        onClick={this.increment}
+        disabled={this.disabled || isMaxDisabled}
+        aria-label={this.incrementLabel || 'Increment ' + subject}
+      >
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="btn-icon" aria-hidden="true">
           <line x1="12" y1="5" x2="12" y2="19"></line>
           <line x1="5" y1="12" x2="19" y2="12"></line>
@@ -197,7 +221,8 @@ export class QQuantitySelector {
           aria-valuenow={hasFiniteValue ? String(this.value) : undefined}
           aria-valuemin={hasQuantityBound(this.min) ? String(this.min) : undefined}
           aria-valuemax={hasQuantityBound(this.max) ? String(this.max) : undefined}
-          aria-label="Quantity"
+          aria-label={label}
+          disabled={this.disabled}
           style={{ width: calculatedWidth }}
           part="input"
         />

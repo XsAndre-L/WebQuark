@@ -67,7 +67,7 @@ item.addEventListener('qItemClick', () => {
 </script>
 ```
 
-The screenshot follows selecting Verify email. The still captures a running pulse; pending status does not suppress qItemClick.
+The screenshot follows selecting Verify email. The still captures a running pulse; pending steps suppress qItemClick.
 
 ### Replace a decorative badge
 
@@ -87,7 +87,7 @@ The badge is hidden from assistive technology; status meaning must be available 
 
 The application owns status changes and navigation. A q-step-diagram parent supplies its effective `orientation` after loading, on parent orientation or legacy layout changes, and on slot changes. It synchronizes both the child's `orientation` and deprecated `layout` alias. The item does not determine whether it is first/last; use line-style="none" to remove a trailing connector.
 
-All statuses emit qItemClick, including pending. Preventing the custom event does not undo any component action, and the component never navigates on its own.
+Only enabled, non-pending steps emit qItemClick. Preventing the custom event does not undo any component action, and the component never navigates on its own.
 
 ### Keyboard and focus
 
@@ -98,11 +98,11 @@ All statuses emit qItemClick, including pending. Preventing the custom event doe
 
 ### Labels and announcements
 
-The content has role="button" and tabindex="0"; its name comes from title/body content. Active status sets aria-current="step"; pending sets aria-disabled="true" but remains focusable and activatable. Badge content is aria-hidden. No live region or listitem role is generated. Avoid nested interactive elements in the title/body button region.
+The content has role="button" and tabindex="0"; its name comes from title/body content. Active status sets aria-current="step"; pending and disabled steps use aria-disabled="true" and leave the tab order. Badge content is aria-hidden. No live region or listitem role is generated. Avoid nested interactive elements in the title/body button region.
 
 ### Limitations and compatibility
 
-Pending is a visual/ARIA state, not enforced disablement. There is no noninteractive mode or arrow-key navigation. The active badge pulse and hover transitions continue under reduced motion; no component media-query override exists.
+Use disabled to lock an individual step. Pending always prevents activation. There is no arrow-key navigation. The active badge pulse and hover transitions continue under reduced motion; no component media-query override exists.
 
 ## Styling
 
@@ -155,7 +155,7 @@ All properties are optional and listed alphabetically.
 | `layout` | `'vertical'` | Deprecated alias for `orientation`. vertical or horizontal; mutable because the parent synchronizes it.<br>**Type:** `"horizontal" \| "vertical"`. **HTML attribute:** `layout`. **Required:** No. |
 | `lineStyle` | `'solid'` | solid, dashed, dotted, or none. Attribute is line-style.<br>**Type:** `"dashed" \| "dotted" \| "none" \| "solid"`. **HTML attribute:** `line-style`. **Required:** No. |
 | `orientation` | `undefined` | vertical or horizontal; mutable because the parent synchronizes it.<br>**Type:** `"horizontal" \| "vertical"`. **HTML attribute:** `orientation`. **Required:** No. |
-| `status` | `'completed'` | pending, active, completed, success, warning, or danger; pending still emits activation.<br>**Type:** `"active" \| "completed" \| "danger" \| "pending" \| "success" \| "warning"`. **HTML attribute:** `status`. **Required:** No. |
+| `status` | `'completed'` | pending, active, completed, success, warning, or danger; pending prevents activation.<br>**Type:** `"active" \| "completed" \| "danger" \| "pending" \| "success" \| "warning"`. **HTML attribute:** `status`. **Required:** No. |
 
 ### Slots
 
